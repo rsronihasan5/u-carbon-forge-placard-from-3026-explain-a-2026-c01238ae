@@ -41,6 +41,12 @@ def main() -> int:
     if any(ch in text for ch in "!?"):
         print("error: entry must be exactly one sentence", file=sys.stderr)
         return 1
+    # One line: no embedded newline or carriage return. The gate counts
+    # them as characters, and a wall card is a single line of museum copy;
+    # without this check a stray newline would slip through the gate.
+    if "\n" in text or "\r" in text:
+        print("error: entry must be a single line", file=sys.stderr)
+        return 1
     text.encode("utf-8")  # raises if not valid UTF-8 text
 
     out_dir = "/output"
